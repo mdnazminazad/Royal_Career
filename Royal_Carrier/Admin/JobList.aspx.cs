@@ -14,7 +14,7 @@ using System.Data;
 
 
 
-namespace WebApplication1.job_portal.Admin
+namespace Royal_Carrier.Admin
 {
     public partial class JobList : System.Web.UI.Page
 

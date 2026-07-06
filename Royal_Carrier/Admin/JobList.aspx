@@ -1,8 +1,4 @@
-﻿<%@ Page Title="" Language="C#" EnableEventValidation="false" MasterPageFile="~/job_portal/Admin/Admin.Master" AutoEventWireup="true" CodeFile="JobList.aspx.cs" Inherits="WebApplication1.job_portal.Admin.JobList" %>
-
-
-
-
+﻿<%@ Page Title="" Language="C#" MasterPageFile="~/Admin/Admin.Master" AutoEventWireup="true" CodeFile="JobList.aspx.cs" Inherits="Royal_Carrier.Admin.JobList" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
 
 
@@ -196,7 +192,7 @@
             <ItemStyle HorizontalAlign="Center" />
             </asp:BoundField>
 
-            <asp:CommandField  CausesValidation="false" HeaderText="Delete" ShowDeleteButton="true" DeleteImageUrl="~/job_portal/assets/images/icons8-clear-symbol.gif" ButtonType="Image">
+            <asp:CommandField  CausesValidation="false" HeaderText="Delete" ShowDeleteButton="true" DeleteImageUrl="../assets/images/icons8-clear-symbol.gif" ButtonType="Image">
                 <ControlStyle Height="25px" Width="25px"/>
               <ItemStyle HorizontalAlign="Center" />
             </asp:CommandField>
@@ -206,7 +202,7 @@
             <asp:TemplateField HeaderText="Edit">
                <ItemTemplate>
                    <asp:LinkButton ID="btnEditJob" runat="server" CommandName="EditJob" CommandArgument='<%#Eval("jobId") %>'>
-                       <asp:Image ID="editBtn" runat="server" ImageUrl="~/job_portal/assets/images/edit.gif" Height="25px"/>
+                       <asp:Image ID="editBtn" runat="server" ImageUrl="../assets/images/edit.gif" Height="25px"/>
                     </asp:LinkButton>
                </ItemTemplate>
                   <ItemStyle HorizontalAlign="Center" Width="25px"/>
