@@ -1,0 +1,52 @@
+# =========================
+# Visual Studio / .NET gitignore
+# =========================
+
+# User-specific files
+*.rsuser
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Visual Studio cache
+.vs/
+
+# Build results
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Rr]eleases/
+x64/
+x86/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+[Bb]in/
+[Oo]bj/
+
+# Packages
+packages/
+*.nupkg
+# Uncomment if you have NuGet Package Restore disabled
+# packages/*
+
+# SQL Server files
+*.mdf
+*.ldf
+
+# Resharper / Rider
+_ReSharper*/
+*.DotSettings.user
+
+# Logs
+*.log
+
+# VS Code
+.vscode/
+
+# Rider
+.idea/
+
+# ASP.NET specific
+App_Data/
