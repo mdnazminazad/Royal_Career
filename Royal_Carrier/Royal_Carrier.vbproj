@@ -125,6 +125,11 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="About.aspx" />
+    <Content Include="Admin\ViewResume.aspx" />
+    <Content Include="Admin\ViewResume.aspx.cs">
+      <SubType>ASPXCodeBehind</SubType>
+    </Content>
+    <Content Include="Admin\ViewResume.aspx.designer.cs" />
     <Content Include="Admin\Admin.Master.cs">
       <SubType>ASPXCodeBehind</SubType>
     </Content>
