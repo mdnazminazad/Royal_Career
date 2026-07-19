@@ -45,8 +45,8 @@ namespace Royal_Carrier.Admin
 
 
 
-     
-  
+
+
         protected void rptCV_ItemCommand(object source, System.Web.UI.WebControls.RepeaterCommandEventArgs e)
         {
             if (e.CommandName == "ViewCV")
@@ -60,9 +60,50 @@ namespace Royal_Carrier.Admin
 
         private void LoadCVDetails(int id)
         {
-            // load selected CV data
-        }
+            using (SqlConnection con = new SqlConnection(str))
+            {
+                string query = "SELECT * FROM T_RJP_UserReg WHERE id = @id";
 
+                using (SqlCommand cmd = new SqlCommand(query, con))
+                {
+                    cmd.Parameters.AddWithValue("@id", id);
+                    con.Open();
+
+                    using (SqlDataReader dr = cmd.ExecuteReader())
+                    {
+                        if (dr.Read())
+                        {
+                            lblFullName.Text = dr["FirstName"].ToString() + " " + dr["LastName"].ToString();
+                            lblPostAppliedFor.Text = dr["PostAppliedFor"].ToString();
+                            lblEmail.Text = dr["Email"].ToString();
+                            lblMobile.Text = dr["Mobile"].ToString();
+                            lblAddress.Text = dr["Address"].ToString();
+                            lblCountry.Text = dr["Country"].ToString();
+
+                            lblWriteUp.Text = dr["WriteUp"].ToString();
+
+                            lblSscGrade.Text = dr["SscGrade"].ToString();
+                            lblSscYear.Text = dr["SscYear"].ToString();
+                            lblHscGrade.Text = dr["HscGrade"].ToString();
+                            lblHscYear.Text = dr["HscYear"].ToString();
+                            lblGraduation.Text = dr["Graduation"].ToString();
+                            lblGradYear.Text = dr["GradYear"].ToString();
+                            lblPostGrade.Text = dr["PostGrade"].ToString();
+                            lblPHD.Text = dr["PHD"].ToString();
+
+                            lblExperience1.Text = dr["Experience1"].ToString();
+                            lblExperience2.Text = dr["Experience2"].ToString();
+                            lblExperience3.Text = dr["Experience3"].ToString();
+
+                            lblWorkedOn.Text = dr["WorkedOn"].ToString();
+                            lblExCurAc.Text = dr["ExCurAc"].ToString();
+
+                            imgLargePhoto.ImageUrl = GetPhotoUrl(dr["photos"]);
+                        }
+                    }
+                }
+            }
+        }
         protected void btnClosePopup_Click(object sender, EventArgs e)
         {
             pnlCVDetail.Visible = false;
@@ -74,7 +115,9 @@ namespace Royal_Carrier.Admin
             string photo = photoObj == null ? "" : photoObj.ToString().Trim();
 
             if (string.IsNullOrEmpty(photo))
-                return ResolveUrl("~/assets/images/default-user.png");
+                return ResolveUrl("../assets/images/gallery/1.jpg");
+
+            photo = photo.Replace("\\", "/");
 
             if (photo.StartsWith("http://", StringComparison.OrdinalIgnoreCase) ||
                 photo.StartsWith("https://", StringComparison.OrdinalIgnoreCase))
@@ -83,7 +126,13 @@ namespace Royal_Carrier.Admin
             if (photo.StartsWith("~/"))
                 return ResolveUrl(photo);
 
-            return ResolveUrl("~/" + photo.TrimStart('/'));
+            if (photo.StartsWith("/"))
+                return ResolveUrl("~" + photo);
+
+            return ResolveUrl("~/Uploads/" + photo);
         }
+
+
+            
     }
 }

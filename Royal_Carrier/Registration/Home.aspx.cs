@@ -10,10 +10,9 @@ namespace WebApplication1.job_portal.Admin
         {
         }
 
-
         protected void BtnLogin_Click(object sender, EventArgs e)
         {
-            Response.Redirect("login.aspx");
+            Response.Redirect("~/login.aspx");
         }
 
         protected void btnRegister_Click(object sender, EventArgs e)
@@ -29,45 +28,49 @@ namespace WebApplication1.job_portal.Admin
                         return;
                     }
 
-                    // Check if username already exists
                     using (SqlConnection con = new SqlConnection(cs.ConnectionString))
                     {
                         con.Open();
 
                         string checkQuery = "SELECT COUNT(*) FROM [dbo].[T_RJP_Home] WHERE Username = @Username";
-                        SqlCommand checkCmd = new SqlCommand(checkQuery, con);
-                        checkCmd.Parameters.AddWithValue("@Username", txtUserName.Text.Trim());
-                        int count = (int)checkCmd.ExecuteScalar();
-
-                        if (count > 0)
+                        using (SqlCommand checkCmd = new SqlCommand(checkQuery, con))
                         {
-                            lblMessage.Text = "Username already in use, please choose another.";
-                            return;
+                            checkCmd.Parameters.AddWithValue("@Username", txtUserName.Text.Trim());
+                            int count = (int)checkCmd.ExecuteScalar();
+
+                            if (count > 0)
+                            {
+                                lblMessage.Text = "Username already in use, please choose another.";
+                                return;
+                            }
                         }
 
-                        // Insert new user
                         string insertQuery = @"INSERT INTO [dbo].[T_RJP_Home] 
                                                (FirstName, LastName, Username, password) 
                                                VALUES 
                                                (@FirstName, @LastName, @Username, @Password)";
 
-                        SqlCommand insertCmd = new SqlCommand(insertQuery, con);
-                        insertCmd.Parameters.AddWithValue("@FirstName", txtFirstName.Text.Trim());
-                        insertCmd.Parameters.AddWithValue("@LastName", txtlastName.Text.Trim());
-                        insertCmd.Parameters.AddWithValue("@Username", txtUserName.Text.Trim());
-                        insertCmd.Parameters.AddWithValue("@Password", txtConfirmPassword.Text.Trim());
-
-                        int rows = insertCmd.ExecuteNonQuery();
-
-                        if (rows > 0)
+                        using (SqlCommand insertCmd = new SqlCommand(insertQuery, con))
                         {
+                            insertCmd.Parameters.AddWithValue("@FirstName", txtFirstName.Text.Trim());
+                            insertCmd.Parameters.AddWithValue("@LastName", txtlastName.Text.Trim());
+                            insertCmd.Parameters.AddWithValue("@Username", txtUserName.Text.Trim());
+                            insertCmd.Parameters.AddWithValue("@Password", txtConfirmPassword.Text.Trim());
 
-                            lblMessage.Text = "Registered Successfully!";
-                            Response.Redirect("Login.aspx");
-                          
+                            int rows = insertCmd.ExecuteNonQuery();
+
+                            if (rows > 0)
+                            {
+                                lblMessage.Text = "Registered Successfully!";
+                                Response.Redirect("~/login.aspx", false);
+                                Context.ApplicationInstance.CompleteRequest();
+                                return;
+                            }
+                            else
+                            {
+                                lblMessage.Text = "Registration failed. Please try again.";
+                            }
                         }
-                        else
-                            lblMessage.Text = "Registration failed. Please try again.";
                     }
                 }
             }

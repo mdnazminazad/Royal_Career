@@ -23,35 +23,70 @@ namespace WebApplication1.job_portal
                     return;
                 }
 
+                string username = txtusername.Text.Trim();
+                string password = txtPassword.Text.Trim();
+
+                if (string.IsNullOrWhiteSpace(username) || string.IsNullOrWhiteSpace(password))
+                {
+                    lblMessage.ForeColor = System.Drawing.Color.Red;
+                    lblMessage.Text = "Please enter username and password.";
+                    return;
+                }
+
                 using (SqlConnection con = new SqlConnection(cs.ConnectionString))
                 {
-                    string query = @"SELECT COUNT(*) 
-                                     FROM dbo.T_RJP_Admin_User_Main 
-                                     WHERE Admin_User = @Username 
-                                     AND Password = @Password";
+                    con.Open();
 
-                    using (SqlCommand cmd = new SqlCommand(query, con))
+                    string adminQuery = @"SELECT TOP 1 Admin_User
+                                          FROM dbo.T_RJP_Admin_User_Main
+                                          WHERE Admin_User = @Username
+                                          AND Password = @Password";
+
+                    using (SqlCommand cmdAdmin = new SqlCommand(adminQuery, con))
                     {
-                        cmd.Parameters.AddWithValue("@Username", txtusername.Text.Trim());
-                        cmd.Parameters.AddWithValue("@Password", txtPassword.Text.Trim());
+                        cmdAdmin.Parameters.AddWithValue("@Username", username);
+                        cmdAdmin.Parameters.AddWithValue("@Password", password);
 
-                        con.Open();
-                        int count = (int)cmd.ExecuteScalar();
+                        object adminResult = cmdAdmin.ExecuteScalar();
 
-                        if (count > 0)
+                        if (adminResult != null)
                         {
-                            Session["Username"] = txtusername.Text.Trim();
+                            Session["Username"] = username;
                             Session["UserRole"] = "Admin";
 
                             Response.Redirect("~/Admin/Dashboard.aspx", false);
                             Context.ApplicationInstance.CompleteRequest();
-                        }
-                        else
-                        {
-                            lblMessage.ForeColor = System.Drawing.Color.Red;
-                            lblMessage.Text = "Invalid username or password.";
+                            return;
                         }
                     }
+
+                    string userQuery = @"SELECT TOP 1 Id, Username
+                                         FROM dbo.T_RJP_Home
+                                         WHERE Username = @Username
+                                         AND Password = @Password";
+
+                    using (SqlCommand cmdUser = new SqlCommand(userQuery, con))
+                    {
+                        cmdUser.Parameters.AddWithValue("@Username", username);
+                        cmdUser.Parameters.AddWithValue("@Password", password);
+
+                        using (SqlDataReader dr = cmdUser.ExecuteReader())
+                        {
+                            if (dr.Read())
+                            {
+                                Session["user"] = dr["Id"].ToString();
+                                Session["Username"] = dr["Username"].ToString();
+                                Session["UserRole"] = "User";
+
+                                Response.Redirect("~/listedJobs.aspx", false);
+                                Context.ApplicationInstance.CompleteRequest();
+                                return;
+                            }
+                        }
+                    }
+
+                    lblMessage.ForeColor = System.Drawing.Color.Red;
+                    lblMessage.Text = "Invalid username or password.";
                 }
             }
             catch (Exception ex)
@@ -62,3 +97,5 @@ namespace WebApplication1.job_portal
         }
     }
 }
+
+
